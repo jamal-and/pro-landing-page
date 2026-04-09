@@ -1,26 +1,193 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-brand: #399EB7;
+  --color-brand-light: #4fb8d4;
+  --color-brand-dark: #2d7f93;
+  --color-dark-bg: #0A0A0A;
+  --color-dark-bg-alt: #111111;
+  --color-dark-card: #161616;
+  --color-dark-card-hover: #1a1a1a;
+  --color-light-bg: #F8F9FA;
+  --color-light-bg-alt: #FFFFFF;
+  --color-text-primary: #FFFFFF;
+  --color-text-secondary: #9CA3AF;
+  --color-text-dark: #111111;
+  --color-text-dark-secondary: #6B7280;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-float-delayed: float 6s ease-in-out 2s infinite;
+  --animate-float-slow: float 8s ease-in-out 1s infinite;
+  --animate-pulse-glow: pulse-glow 3s ease-in-out infinite;
+  --animate-fade-in: fade-in 0.6s ease-out forwards;
+  --animate-slide-up: slide-up 0.6s ease-out forwards;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@keyframes float {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-20px) scale(1.05); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.15; transform: scale(1); }
+  50% { opacity: 0.3; transform: scale(1.1); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0A0A0A;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #399EB7;
+}
+
+/* iPhone Mockup Styles */
+.iphone-mockup {
+  position: relative;
+  width: 280px;
+  height: 570px;
+  border-radius: 44px;
+  padding: 12px;
+  background: #1a1a1a;
+  box-shadow:
+    0 0 0 2px #333,
+    0 25px 60px rgba(0, 0, 0, 0.5),
+    0 0 40px rgba(57, 158, 183, 0.1);
+}
+
+.iphone-mockup.light-frame {
+  background: #e8e8e8;
+  box-shadow:
+    0 0 0 2px #d0d0d0,
+    0 25px 60px rgba(0, 0, 0, 0.15),
+    0 0 40px rgba(57, 158, 183, 0.08);
+}
+
+.iphone-mockup-screen {
+  width: 100%;
+  height: 100%;
+  border-radius: 34px;
+  overflow: hidden;
+  position: relative;
+  background: #000;
+}
+
+.iphone-mockup-notch {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 28px;
+  background: #1a1a1a;
+  border-radius: 0 0 18px 18px;
+  z-index: 10;
+}
+
+.iphone-mockup.light-frame .iphone-mockup-notch {
+  background: #e8e8e8;
+}
+
+/* Smaller mockup variant */
+.iphone-mockup-sm {
+  width: 220px;
+  height: 450px;
+  border-radius: 36px;
+  padding: 10px;
+}
+
+.iphone-mockup-sm .iphone-mockup-screen {
+  border-radius: 28px;
+}
+
+.iphone-mockup-sm .iphone-mockup-notch {
+  width: 80px;
+  height: 22px;
+  top: 10px;
+  border-radius: 0 0 14px 14px;
+}
+
+/* Larger mockup variant */
+.iphone-mockup-lg {
+  width: 320px;
+  height: 650px;
+  border-radius: 50px;
+  padding: 14px;
+}
+
+.iphone-mockup-lg .iphone-mockup-screen {
+  border-radius: 38px;
+}
+
+.iphone-mockup-lg .iphone-mockup-notch {
+  width: 120px;
+  height: 32px;
+  top: 14px;
+  border-radius: 0 0 20px 20px;
+}
+
+/* Glass morphism utility */
+.glass {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-dark {
+  background: rgba(10, 10, 10, 0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Gradient text utility */
+.gradient-text {
+  background: linear-gradient(135deg, #399EB7 0%, #4fb8d4 50%, #399EB7 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Section transition gradients */
+.section-gradient-top {
+  background: linear-gradient(180deg, #0A0A0A 0%, #111111 100%);
+}
+
+.section-gradient-dark {
+  background: linear-gradient(180deg, #111111 0%, #0A0A0A 100%);
 }
